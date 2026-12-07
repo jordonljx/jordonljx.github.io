@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jordon Lee, sales development with AI</title>
+<meta name="description" content="Jordon Lee, sales development at SAP Singapore. A working demo of the AI assistant he built to research accounts and plan calls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="site wrap" aria-label="Site">
+  <a class="home" href="index.html">Jordon Lee</a>
+  <span class="links"><a href="index.html" aria-current="page">Demo</a><a href="signals.html">Signals system</a><a href="agentos.html">AgentOS</a></span>
+</nav>
+
+<header class="top wrap">
+  <h1>Jordon Lee</h1>
+  <p class="lede">I do sales development at SAP Singapore, and I build my own AI tools to research accounts and plan calls. Try the assistant below on a made-up account list.</p>
+  <p class="links"><a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
+</header>
+
+<main class="wrap">
+
+<section class="desk" aria-labelledby="desk-h">
+  <h2 id="desk-h">Plan a call block</h2>
+  <p class="sub">Pick a group of similar accounts. The assistant researches all of them in one pass, ranks them by buying signal and drafts a hook for each contact. Then log a call outcome and see where the callback lands.</p>
+
+  <div class="groups" role="group" aria-label="Account groups"></div>
+  <button class="run" type="button">Research this group</button>
+
+  <p class="status" role="status" aria-live="polite"></p>
+  <ol class="steps" aria-label="Research steps"></ol>
+
+  <div class="clock" aria-live="polite"></div>
+
+  <table class="sheet">
+    <thead><tr><th>Priority</th><th>Account and contact</th><th>Signal</th><th>Hook</th><th>Log the call</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="cb" aria-live="polite">
+    <h3>Callbacks</h3>
+    <ul></ul>
+  </div>
+
+  <p class="note">Every company, person and signal on this page is made up. The real assistant runs on Claude Code with my work data, which stays private.</p>
+</section>
+
+<section class="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <p class="intro">Two systems sit behind the demo. One finds who to call and why. The other remembers everything so nothing falls through between call days.</p>
+  <div class="flows">
+    <div>
+      <h3>Finding who to call</h3>
+      <ol class="flow">
+        <li><b>Collect signals.</b> Funding news, hiring, expansions, IPO filings and social posts come in from several sources.</li>
+        <li><b>Put them in one format.</b> Each signal is matched to an account and cleaned into the same shape, whatever the source.</li>
+        <li><b>Keep or drop.</b> An LLM scores each signal against a cutoff, and I check the ones it is unsure about.</li>
+        <li><b>Group for the SDR.</b> Accounts are grouped by where they stand, such as new to SAP or with an open deal at a given stage, with a suggested way in. The SDR decides what to go after.</li>
+        <li><b>Measure.</b> I track which signals turn into meetings and opportunities.</li>
+      </ol>
+      <p class="more"><a href="signals.html">How the signals system is built</a></p>
+    </div>
+    <div>
+      <h3>Remembering what happened</h3>
+      <ol class="flow">
+        <li><b>Capture.</b> Every working session is saved automatically.</li>
+        <li><b>Pull out the facts.</b> Decisions, call outcomes and account notes are separated from the chatter.</li>
+        <li><b>File them.</b> Facts go into one knowledge base, one place per account or project.</li>
+        <li><b>Surface follow-ups.</b> Each morning I see what is due, overdue or promised to a prospect.</li>
+      </ol>
+      <p class="more"><a href="agentos.html">How AgentOS is built</a></p>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="wrap">
+  <p>Jordon Lee, Singapore. Since 2021 I have built the target lists SAP's sales development team calls from, and I am now on the phones myself.</p>
+  <p><a href="https://www.linkedin.com/in/jordonleejx">Connect on LinkedIn</a></p>
+</footer>
+
+<script>
+(() => {
+  const GROUPS = [
+    { id: "fin", label: "Finance leads, logistics", detail: "Singapore, SGD 20 to 50M revenue", accounts: [
+      { co: "Harbourline Freight", who: "Finance Director", sig: "Opened a Johor warehouse last month", s: 92,
+        op: "I saw Harbourline opened the Johor warehouse last month. When a second site comes online, finance teams usually feel it first in stock and intercompany billing. How is month-end holding up?" },
+      { co: "Tanjong Cold Chain", who: "CFO", sig: "Hiring 3 finance roles", s: 85,
+        op: "You're hiring three finance roles at once, which usually means the team is stretched. Is that growth, or is some of it work the systems should be doing?" },
+      { co: "Pasir Movers Group", who: "Head of Finance", sig: "Raised Series B", s: 81,
+        op: "Congratulations on the Series B. Investors usually ask for faster reporting next. Is that on your list for this year?" },
+      { co: "Keppel Bay Logistics", who: "Finance Manager", sig: "No recent signal", s: 40,
+        op: "I work with logistics finance teams in Singapore on closing the books faster. What does your month-end look like today?" },
+      { co: "Seletar Air Cargo", who: "CFO", sig: "New Vietnam route announced", s: 77,
+        op: "The new Vietnam route caught my eye. A new country usually means new tax and currency rules in the books. How are you planning to handle that?" },
+      { co: "Bedok Distribution", who: "Finance Director", sig: "Older accounting system, 9 years", s: 70,
+        op: "From what I can see, your accounting system has been in place about nine years. Is it still keeping up, or is the team working around it?" }
+    ]},
+    { id: "it", label: "IT heads, manufacturing", detail: "Singapore and Malaysia, SGD 50 to 100M", accounts: [
+      { co: "Tuas Precision Parts", who: "Head of IT", sig: "Second plant in Penang", s: 90,
+        op: "With the Penang plant coming up, are both sites going to run on one system, or is each plant on its own?" },
+      { co: "Jurong Moulding Works", who: "IT Manager", sig: "Posted about a data migration", s: 84,
+        op: "I saw your post about the data migration. What's driving it, and is the core system part of the move?" },
+      { co: "Senoko Metalcraft", who: "CIO", sig: "New CEO appointed", s: 74,
+        op: "A new CEO often brings a fresh look at systems. Has the leadership change put any IT projects back on the table?" },
+      { co: "Kranji Electronics", who: "IT Director", sig: "No recent signal", s: 38,
+        op: "I speak with manufacturing IT leads about running plants on one system. How many systems does your team look after today?" },
+      { co: "Johor Packaging Co", who: "Head of IT", sig: "Won a large export contract", s: 79,
+        op: "Congratulations on the export contract. Bigger orders tend to expose gaps in planning systems. Is that something you're seeing yet?" },
+      { co: "Loyang Coatings", who: "IT Manager", sig: "Hiring an ERP analyst", s: 82,
+        op: "You're hiring an ERP analyst. Is that to support the current system, or to help move to a new one?" }
+    ]},
+    { id: "hc", label: "CFOs, healthcare", detail: "Singapore, under SGD 20M revenue", accounts: [
+      { co: "Novena Diagnostics", who: "CFO", sig: "Listed on the Catalist board", s: 93,
+        op: "Congratulations on the listing. Quarterly reporting to the market is a step up. How is the finance team handling the new pace?" },
+      { co: "Bishan Dental Group", who: "Finance Lead", sig: "Bought 4 clinics this year", s: 88,
+        op: "Four clinics in a year is fast growth. Are they all reporting into one set of books yet, or still separate?" },
+      { co: "Orchid Home Care", who: "CFO", sig: "Government grant awarded", s: 72,
+        op: "I saw the grant award. Grants usually come with reporting conditions. Is tracking that adding work for your team?" },
+      { co: "Serangoon Physio", who: "Owner and Finance", sig: "No recent signal", s: 35,
+        op: "I talk with growing clinics about getting billing and accounts into one place. How do you run the numbers today?" },
+      { co: "Marina Labs Asia", who: "CFO", sig: "Expanding to Indonesia", s: 80,
+        op: "Expanding to Indonesia means a second currency and a new tax setup. Have you decided how the books will run across both?" },
+      { co: "Holland Village Clinics", who: "Finance Manager", sig: "Hiring a finance controller", s: 69,
+        op: "You're hiring a finance controller. Is that to add capacity, or to bring in tighter reporting?" }
+    ]}
+  ];
+
+  const STEPS = ["Checking the CRM for owners and past activity", "Reading company news and filings", "Checking hiring and social posts", "Scoring and ranking the group", "Drafting a hook for each contact"];
+
+  const $ = s => document.querySelector(s);
+  const groupsEl = $(".groups"), runBtn = $(".run"), statusEl = $(".status"), stepsEl = $(".steps");
+  const clock = $(".clock"), sheet = $(".sheet"), tbody = $(".sheet tbody"), cb = $(".cb"), cbList = $(".cb ul");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  let chosen = GROUPS[0];
+
+  GROUPS.forEach((g, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.innerHTML = `${g.label}<small>${g.detail}</small>`;
+    b.addEventListener("click", () => {
+      chosen = g;
+      groupsEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      runBtn.textContent = "Research this group";
+    });
+    groupsEl.appendChild(b);
+  });
+
+  const fmt = d => d.toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+
+  function addCallback(a, months) {
+    const d = new Date();
+    d.setMonth(d.getMonth() + months);
+    while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); // callbacks land on a working day
+    const li = document.createElement("li");
+    li.innerHTML = `<b>${fmt(d)}</b>: ${a.co}, ${a.who}. Asked for a call back in ${months} months.`;
+    cbList.appendChild(li);
+    cb.classList.add("show");
+  }
+
+  function row(a, rank) {
+    const tr = document.createElement("tr");
+    tr.className = "row enter";
+    const strong = a.s >= 60;
+    tr.innerHTML = `
+      <td class="rk"><span class="rank">${rank}</span></td>
+      <td><div class="co">${a.co}</div><div class="who">${a.who}</div></td>
+      <td>${strong ? `<span class="tag">${a.sig}</span>` : `<span class="who">${a.sig}</span>`}</td>
+      <td class="opener"><details${rank === 1 ? " open" : ""}><summary>Show hook</summary><p>${a.op}</p></details></td>
+      <td><div class="actions">
+        <button type="button" data-o="none">No answer</button>
+        <button type="button" data-o="cb">Call back in 3 months</button>
+        <button type="button" data-o="mtg">Meeting booked</button>
+      </div></td>`;
+    tr.querySelector(".actions").addEventListener("click", e => {
+      const o = e.target.dataset && e.target.dataset.o;
+      if (!o) return;
+      const box = e.currentTarget;
+      const label = { none: "Logged: no answer. Back in the queue for tomorrow.", cb: "Logged: callback set.", mtg: "Logged: meeting booked, handed to the account executive." }[o];
+      box.innerHTML = `<span class="logged">${label}</span>`;
+      if (o === "cb") addCallback(a, 3);
+    });
+    return tr;
+  }
+
+  runBtn.addEventListener("click", async () => {
+    runBtn.disabled = true;
+    groupsEl.querySelectorAll("button").forEach(b => b.disabled = true);
+    tbody.innerHTML = ""; cbList.innerHTML = ""; cb.classList.remove("show");
+    sheet.classList.remove("show"); clock.classList.remove("show");
+    stepsEl.innerHTML = STEPS.map(s => `<li>${s}</li>`).join("");
+    const items = [...stepsEl.children];
+    statusEl.textContent = `Researching ${chosen.accounts.length} accounts: ${chosen.label.toLowerCase()}.`;
+    for (const li of items) { li.classList.add("on"); await wait(650); li.classList.add("ok"); }
+
+    const ranked = [...chosen.accounts].sort((x, y) => y.s - x.s);
+    sheet.classList.add("show");
+    for (let i = 0; i < ranked.length; i++) { tbody.appendChild(row(ranked[i], i + 1)); await wait(180); }
+
+    statusEl.textContent = `Done. ${ranked.length} accounts ranked, strongest signal first.`;
+    clock.innerHTML = `Prep for this group: <strong>about 15 minutes</strong> to review and adjust. <s>About 3 hours</s> when I checked each system by hand, one account at a time.`;
+    clock.classList.add("show");
+    runBtn.disabled = false; runBtn.textContent = "Run again";
+    groupsEl.querySelectorAll("button").forEach(b => b.disabled = false);
+  });
+})();
+</script>
+</body>
+</html>

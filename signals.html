@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the signals system is built, Jordon Lee</title>
+<meta name="description" content="How Jordon Lee built a buying-signals workflow that takes several sources into one format and hands SDRs their accounts grouped by where they stand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="site wrap" aria-label="Site">
+  <a class="home" href="index.html">Jordon Lee</a>
+  <span class="links"><a href="index.html">Demo</a><a href="signals.html" aria-current="page">Signals system</a><a href="agentos.html">AgentOS</a></span>
+</nav>
+
+<main class="wrap">
+<article class="deep">
+  <header class="top">
+    <h1>How the signals system is built</h1>
+    <p class="lede">A workflow that collects buying signals from several sources, puts them in one format, keeps the relevant ones and hands each SDR their accounts grouped by where they stand, with a reason to call.</p>
+    <ul class="facts">
+      <li><b>1,106</b> signals sent</li>
+      <li><b>7</b> editions</li>
+      <li><b>5</b> SDRs</li>
+      <li><b>221</b> accounts</li>
+      <li>Built with Python, an LLM and Excel</li>
+    </ul>
+  </header>
+
+  <h2>The problem</h2>
+  <p>SDRs call faster and better when they have a reason to call: a funding round, a new site, a hiring push. The team had one signal source, read by hand. Each new source I added came with its own export, its own columns and its own rules, so every source was its own workflow and none of them could be compared.</p>
+  <p>I wanted one list per SDR where every account says why it is worth a call, whatever source the signal came from, grouped so the SDR can plan how to approach each kind of account.</p>
+
+  <h2>How it works</h2>
+  <div class="diagram" role="img" aria-label="Diagram: three sources are cleaned and filtered, an LLM keeps or drops each signal, and kept signals append to a single running list. Account briefs, grouped SDR lists and measurement are rebuilt from that list.">
+    <div class="lane">
+      <div class="fan">
+        <div class="node"><b>Company news</b><span>funding, expansion, M&amp;A, leadership</span></div>
+        <div class="node"><b>Social posts</b><span>hiring, launches, projects</span></div>
+        <div class="node"><b>IPO filings</b><span>companies preparing to list or newly listed</span></div>
+      </div>
+      <div class="arrow"><em>one script per source</em></div>
+      <div class="node"><b>Filter and clean</b><span>Drop out-of-territory and stale signals, remove duplicates, match each signal to an account.</span></div>
+      <div class="arrow"><em>an LLM reviews what rules cannot</em></div>
+      <div class="node check"><b>Keep or drop</b><span>The LLM scores each signal against a cutoff and labels it keep, drop or unsure. I check every "unsure" by hand. The scores stay here and never reach the SDR.</span></div>
+      <div class="arrow"><em>the same columns, the same meaning, for every source</em></div>
+      <div class="node truth"><b>Running list</b><span>Every signal ever kept, one row each, append-only. The single source of truth.</span></div>
+      <div class="arrow"><em>rebuilt from the running list each edition</em></div>
+      <div class="fan">
+        <div class="node"><b>Account briefs</b><span>One row per account with an LLM-written summary of its signals.</span></div>
+        <div class="node"><b>SDR lists</b><span>Each SDR gets their own accounts, grouped: new to SAP, existing customers, open deals by stage.</span></div>
+        <div class="node"><b>Measurement</b><span>Signals matched to meetings and opportunities.</span></div>
+      </div>
+    </div>
+    <p class="caption">Dark box: the one place data is stored. Dashed box: a human checks the output. Everything below the running list is rebuilt, never edited.</p>
+  </div>
+
+  <h3>Freshness rules</h3>
+  <p>A signal goes stale. Funding and M&amp;A signals stay useful for 18 months, because the money and the integration work take that long to land. Everything else expires after 3 months. Older signals stay in the running list for history but drop off the SDR lists.</p>
+
+  <h2>Design choices</h2>
+  <dl class="choices">
+    <dt>Human in the loop where it matters.</dt>
+    <dd>The LLM settles the clear cases quickly. Anything it marks "unsure" comes to me before it can reach an SDR. The machine does the volume, and a person makes the judgement calls.</dd>
+    <dt>One standard format for every source.</dt>
+    <dd>Every source is cleaned into the same columns, and each column means the same thing whatever the source. That is what lets a new source plug in without rebuilding everything after it.</dd>
+    <dt>One source of truth.</dt>
+    <dd>The running list is the only place data is stored. Everything the SDRs see is rebuilt from it each edition, so no two views can disagree.</dd>
+  </dl>
+
+  <h2>What I'd build next</h2>
+  <ul>
+    <li>Measure which sources and signal types turn into meetings most often.</li>
+    <li>Automate the remaining hand checks where the LLM's "unsure" rate is low enough, then wrap the stages into one command.</li>
+  </ul>
+
+  <p class="note">Sources, companies and figures are described in general terms. No customer data appears on this site.</p>
+  <p class="back"><a href="agentos.html">Next: how AgentOS is built</a></p>
+</article>
+</main>
+
+<footer class="wrap">
+  <p>Jordon Lee, Singapore. <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
+</footer>
+</body>
+</html>

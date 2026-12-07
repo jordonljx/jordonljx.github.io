@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AgentOS is built, Jordon Lee</title>
+<meta name="description" content="AgentOS: Jordon Lee's personal AI system on Claude Code that captures work, files the facts worth keeping and surfaces follow-ups each morning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="site wrap" aria-label="Site">
+  <a class="home" href="index.html">Jordon Lee</a>
+  <span class="links"><a href="index.html">Demo</a><a href="signals.html">Signals system</a><a href="agentos.html" aria-current="page">AgentOS</a></span>
+</nav>
+
+<main class="wrap">
+<article class="deep">
+  <header class="top">
+    <h1>How AgentOS is built</h1>
+    <p class="lede">AgentOS is the AI system I built for myself on Claude Code. It saves my work sessions, files the facts worth keeping into one knowledge base, and tells me each morning what is due. The call-prep assistant in the demo runs on top of it.</p>
+    <ul class="facts">
+      <li>Built on Claude Code</li>
+      <li>Markdown knowledge base in Obsidian, versioned with git</li>
+      <li>PowerShell scripts and Claude Code hooks</li>
+    </ul>
+  </header>
+
+  <h2>The problem</h2>
+  <p>An AI assistant forgets everything when the session ends. I was re-explaining the same accounts, decisions and callbacks every time, and the useful parts of each session were lost in the chat history. Callbacks promised to prospects lived in my head or in scattered notes.</p>
+  <p>I wanted the assistant to start every session already knowing my work, and I wanted nothing promised to a prospect to slip.</p>
+
+  <h2>How it works</h2>
+  <div class="diagram" role="img" aria-label="Diagram: work sessions are captured, then distilled into facts that are filed into the knowledge base after approval. The agenda reads the knowledge base each morning. A single mover handles reorganising, and a daily commit backs everything up.">
+    <div class="lane">
+      <div class="node"><b>Work session in Claude Code</b><span>Calls planned, accounts researched, decisions made.</span></div>
+      <div class="arrow"><em>a hook saves the session automatically</em></div>
+      <div class="node"><b>Capture</b><span>Snapshots the session early and then regularly. Strips passwords and keys. Sessions that touch sensitive folders are kept local and never synced.</span></div>
+      <div class="arrow"><em>when I run distil</em></div>
+      <div class="node check"><b>Distil</b><span>Pulls out the facts worth keeping, decides where each belongs, grades how sure it is, and shows me the batch before writing anything.</span></div>
+      <div class="arrow"><em>adds only, after my yes</em></div>
+      <div class="node truth"><b>Knowledge base</b><span>One note per account, person, project and reference. Each fact lives in one place.</span></div>
+      <div class="arrow"><em>read each morning</em></div>
+      <div class="split">
+        <div>
+          <h4>Read only</h4>
+          <div class="stack">
+            <div class="node"><b>Agenda</b><span>What is due, overdue or waiting on a decision, in order of stakes.</span></div>
+            <div class="node"><b>Health check</b><span>Finds broken links and misfiled notes. Reports, never fixes.</span></div>
+          </div>
+        </div>
+        <div>
+          <h4>Allowed to change things</h4>
+          <div class="stack">
+            <div class="node"><b>Backlog writer</b><span>The only script that adds, dates or snoozes a to-do.</span></div>
+            <div class="node check"><b>Reorganise</b><span>The only thing that moves or deletes notes. Two approvals and an undo for every item.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="arrow"><em>every day at 5pm</em></div>
+      <div class="node"><b>Backup</b><span>Commits and pushes the knowledge base. Refuses to run if a sensitive file would be included.</span></div>
+    </div>
+    <p class="caption">Dark box: the one place facts are stored. Dashed boxes: nothing happens until I approve.</p>
+  </div>
+
+  <h3>How the assistant starts each session</h3>
+  <p>A script compiles a short briefing file from a few source notes: who I am, how I work, and my design rules. Claude Code reads it at the start of every session. I edit the sources, never the briefing, so the two can't drift apart.</p>
+
+  <h3>How a callback doesn't get lost</h3>
+  <p>When a prospect asks for a call in three months, the backlog writer adds a to-do with that date. The agenda shows it on the morning it is due. If I snooze it, the snooze is counted on the item, and an item snoozed too many times escalates and asks me for a real decision instead of sliding forever.</p>
+
+  <h2>Design choices</h2>
+  <dl class="choices">
+    <dt>Progressive disclosure.</dt>
+    <dd>The assistant starts each session with a short briefing and an index, and loads the detail on an account or project only when it comes up. It works from what is relevant instead of everything at once, which keeps answers focused and leaves room to think.</dd>
+    <dt>A system that maintains itself.</dt>
+    <dd>Upkeep is built in rather than left to memory. Sessions are captured automatically, the backup runs daily, a health check flags broken links, and to-dos that keep getting snoozed escalate until I decide. The system stays usable as it grows.</dd>
+    <dt>Automate the routine, approve the irreversible.</dt>
+    <dd>Capturing, backing up and checking run on their own. Anything that is hard to undo, like moving or deleting notes, waits for my approval and can be rolled back. Publishing a sensitive file is the one failure nothing can undo, so the backup checks for that first and stops.</dd>
+  </dl>
+
+  <h2>What I'd build next</h2>
+  <ul>
+    <li>A recall command that loads everything about one account or project into a session on demand.</li>
+    <li>Recurring nudges for jobs I only do now and then, so they show up on the agenda when they are due.</li>
+    <li>Have the health check report a failed backup on the agenda instead of only in a log file.</li>
+  </ul>
+
+  <p class="note">The knowledge base itself is private. This page describes how the system is built, not what is in it.</p>
+  <p class="back"><a href="index.html">Back to the demo</a></p>
+</article>
+</main>
+
+<footer class="wrap">
+  <p>Jordon Lee, Singapore. <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
+</footer>
+</body>
+</html>
