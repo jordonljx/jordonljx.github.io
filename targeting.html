@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Targeting by line of business, Jordon Lee</title>
+<meta name="description" content="Work in progress: how Jordon Lee uses an LLM with human review to build contact lists by specific job titles for each line of business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261208">
+</head>
+<body>
+<nav class="site wrap" aria-label="Site">
+  <a class="home" href="index.html">Jordon Lee</a>
+  <span class="links"><a href="overview.html">Overview</a><a href="index.html">Demo</a><a href="signals.html">Signals system</a><a href="targeting.html" aria-current="page">Targeting</a><a href="calling.html">Flashcards</a><a href="agentos.html">AgentOS</a></span>
+</nav>
+
+<main class="wrap">
+<article class="deep">
+  <header class="top">
+    <p class="state">In progress, rolling out now</p>
+    <h1>Targeting by line of business</h1>
+    <p class="lede">Building contact lists by the specific job titles that buy each product, so every campaign reaches the right people. An LLM matches thousands of job titles to the right line-of-business solution, and I make the final call.</p>
+    <ul class="facts">
+      <li>First request: about <b>25,000</b> contacts</li>
+      <li><b>16</b> lines of business</li>
+      <li>About <b>5,800</b> title and department pairs reviewed</li>
+    </ul>
+  </header>
+
+  <h2>The problem</h2>
+  <p>Most of our profiling was automated before AI. Scripts pull contacts by department, and an API adds phone numbers. That works well when a whole department is the target.</p>
+  <p>Requests are getting more specific. A campaign for treasury software needs treasury and working-capital titles, not everyone in finance. A department pull also brings in people who don't buy: a pipeline engineer filed under IT, a nurse at a healthcare account. Sorting thousands of job titles into the right line of business by hand doesn't scale. With an LLM, we can now take on these more complex targeting and segmentation requests.</p>
+
+  <h2>How it works</h2>
+  <div class="diagram" role="img" aria-label="Diagram: a contact export from any data vendor optionally has contact details masked, then distinct job titles are listed. An LLM proposes which line of business each title fits, I review, and a script applies the verdicts. Every decision becomes a reusable rule, and the output is one contact list per line of business.">
+    <div class="lane">
+      <div class="node"><b>Contact export from any data vendor</b><span>A standard Excel export, whichever vendor the team uses.</span></div>
+      <div class="arrow"></div>
+      <div class="node optional"><b>Mask contact details</b><span>When compliance requires it, a script swaps emails and phone numbers for IDs, so the model never sees them.</span><i class="soon">If required</i></div>
+      <div class="arrow"></div>
+      <div class="node"><b>List the job titles</b><span>A script reduces thousands of contacts to each distinct job title and department pair, so each title is judged once, not once per contact.</span></div>
+      <div class="arrow"><em>an LLM does the first pass</em></div>
+      <div class="node"><b>Match each title to a line of business</b><span>For each title: which line-of-business solution that person would buy, or remove if they aren't a buyer, with a confidence level. It works against the written rules for each line of business.</span></div>
+      <div class="arrow"></div>
+      <div class="node check"><b>Review</b><span>Today, I confirm or change every verdict. As the rules grow, the review moves to the system: a second agent checks the first agent's verdicts, and only outliers come to me.</span></div>
+      <div class="arrow"><em>one script pass</em></div>
+      <div class="node"><b>Apply the verdicts</b><span>The script drops the removed titles and files every contact under the right line of business. Masked contact details are joined back here.</span></div>
+      <div class="arrow"></div>
+      <div class="split">
+        <div class="node truth"><b>Rules that grow</b><span>Every decision becomes a reusable rule. The more requests it sees, the fewer titles need a person, which is what makes automatic review possible.</span></div>
+        <div class="node"><b>One list per line of business</b><span>Each contact matched to the solution that fits their role, ready for the SDRs and tagged by campaign.</span></div>
+      </div>
+    </div>
+    <p class="caption">Dashed box: a review step before anything changes. Grey box: used only when compliance requires it. Dark box: the rule set that carries over to the next request.</p>
+  </div>
+
+  <h3>Examples of the rules</h3>
+  <ul>
+    <li><b>Keep people who decide or hold budget.</b> Heads, directors, managers and C-level roles in the function the product serves are kept.</li>
+    <li><b>Remove people who use the software but don't buy it.</b> Team leaders, supervisors, developers and administrators are removed, even when they sit in the right department.</li>
+    <li><b>Remove titles from the account's own industry operations.</b> A mining engineer or a clinical nurse is removed from an IT or finance list, even if the vendor filed them under that department.</li>
+    <li><b>Match each title to the right solution.</b> A title can fit one line of business and not another. A financial planning and analysis manager goes on the finance list, not on the business transformation list.</li>
+  </ul>
+
+  <h2>Design choices</h2>
+  <dl class="choices">
+    <dt>Human in the loop, until the rules earn trust.</dt>
+    <dd>The LLM proposes and I decide. Each decision becomes a rule, and once the rules cover most titles, review can shift to a second agent that flags only what doesn't fit.</dd>
+    <dt>Vendor-agnostic.</dt>
+    <dd>The input is a plain spreadsheet, so the process works with whichever data vendor a team already uses, and switching vendors doesn't mean rebuilding it.</dd>
+    <dt>Masking when compliance requires it.</dt>
+    <dd>Classifying a job title doesn't need a name, an email or a phone number, so contact details can be masked before anything reaches the model.</dd>
+  </dl>
+
+  <h2>Done so far</h2>
+  <ul>
+    <li>Built the title-review step and ran it on its first large request: about 25,000 contacts split into lists for 16 lines of business.</li>
+    <li>Wrote the first rules for each line of business and started the reusable rule set.</li>
+  </ul>
+
+  <h2>Next</h2>
+  <ul>
+    <li>Match titles by meaning, not spelling, so "Head of Finance", "Finance Head" and "Hd, Finance" fall under the same rule without being reviewed three times.</li>
+    <li>Apply the rule set automatically and add a second agent as reviewer, so I only see the outliers.</li>
+    <li>Pair each line-of-business list with how to engage it: a matching outreach sequence and a call script with a hook written for that buyer.</li>
+  </ul>
+
+  <p class="note">Request details and contact data are internal and not shown. Figures are rounded.</p>
+  <p class="back"><a href="calling.html">Next: objection flashcards</a></p>
+</article>
+</main>
+
+<footer class="wrap">
+  <p>Jordon Lee, Singapore. <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
+</footer>
+</body>
+</html>

@@ -168,7 +168,7 @@
   .deep dl.choices { margin: 0; }
   .deep dl.choices dt { font-weight: 700; color: var(--ink); margin-top: 18px; }
   .deep dl.choices dd { margin: 4px 0 0; max-width: 68ch; }
-  .deep .back { margin: 48px 0 0; }
+  .deep .back { margin: 48px 0 56px; }
 
   /* Architecture diagram: boxes in a column with connectors */
   .diagram { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin: 18px 0 6px; }
@@ -193,3 +193,82 @@
     .diagram .fan, .diagram .split { grid-template-columns: 1fr; }
     p.more { margin-left: 0; }
   }
+
+  /* In-progress state and planned steps */
+  .deep p.state { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border: 1px solid var(--signal); color: var(--signal); border-radius: 999px; font-size: 0.9rem; font-weight: 700; }
+  .diagram .node.planned { border: 2px dotted var(--muted); background: var(--paper); }
+  .diagram .node.planned b { color: var(--muted); }
+  .diagram .node .soon { position: absolute; top: 8px; right: 10px; font-style: normal; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .diagram .split .node { height: 100%; }
+
+  /* Home: system map */
+  section.system { margin-bottom: 56px; }
+  section.system h2, section.cta h2 { color: var(--ink); font-size: 1.5rem; margin: 0 0 6px; }
+  .system .intro { margin: 0 0 24px; max-width: 68ch; }
+  ol.map { list-style: none; counter-reset: st; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .map .stage { counter-increment: st; position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .map .stage h3 { margin: 0; font-size: 1.05rem; color: var(--ink); }
+  .map .stage h3::before { content: counter(st) ". "; color: var(--muted); }
+  .map .stage:not(:last-child)::after {
+    content: ""; position: absolute; right: -22px; top: 6px; border: 8px solid transparent; border-left: 10px solid var(--ink); border-right: 0;
+  }
+  .map a.sys, a.base { position: relative; display: block; text-decoration: none; color: var(--text); background: var(--sheet); border: 2px solid var(--ink); border-radius: var(--radius); padding: 12px 14px; }
+  .map a.sys:hover, a.base:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .map a.sys b, a.base b { display: block; color: var(--ink); }
+  .map a.sys span { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+  .map .stage a.sys:last-of-type { flex: 1; }
+  .pill { display: inline-block; margin-top: 8px; font-style: normal; font-size: 0.82rem; font-weight: 700; color: var(--signal); border: 1px solid var(--signal); border-radius: 999px; padding: 0 8px; }
+  .pill.live { color: var(--done); border-color: var(--done); }
+  a.base { margin-top: 22px; background: var(--ink); color: #fff; padding: 16px 18px; }
+  a.base b { color: #fff; font-size: 1.15rem; }
+  a.base span { display: block; color: #DCE4EE; max-width: 80ch; }
+  a.base:hover { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+  .system .loop { margin: 16px 0 0; color: var(--muted); max-width: 72ch; }
+
+  /* Home: call to action */
+  section.cta { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 28px; margin-bottom: 56px; text-align: center; }
+  section.cta p { margin: 0 auto 22px; max-width: 56ch; }
+  a.go { display: inline-block; font-weight: 800; font-size: clamp(1.2rem, 3vw, 1.6rem); color: #fff; background: var(--ink); text-decoration: none; border-radius: var(--radius); padding: 18px 36px; }
+  a.go:hover { background: #16304F; }
+
+  /* Demo page: pointer back to the map */
+  p.onward { margin: -28px 0 56px; color: var(--muted); }
+
+  /* Flashcards page */
+  .cards { display: grid; gap: 12px; margin: 14px 0 0; }
+  .card { background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: var(--radius); padding: 14px 16px; }
+  .card .q { margin: 0; font-weight: 700; color: var(--ink); font-size: 1.1rem; }
+  .card button { margin-top: 10px; font: inherit; font-size: 0.92rem; cursor: pointer; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 5px 10px; }
+  .card .a { margin: 10px 0 0; }
+  .card .a[hidden] { display: none; }
+  .card .why { color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 860px) {
+    ol.map { grid-template-columns: 1fr 1fr; }
+    .map .stage::after { display: none; }
+  }
+  @media (max-width: 560px) {
+    ol.map { grid-template-columns: 1fr; gap: 20px; }
+    section.cta { padding: 26px 16px; }
+    a.go { display: block; padding: 16px; }
+  }
+
+  /* Demo: make the choices obvious */
+  .desk p.pick { margin: 18px 0 8px; font-weight: 700; color: var(--ink); }
+  .groups button { border: 2px solid var(--line); padding: 12px 16px; transition: border-color .15s, background .15s; }
+  .groups button:hover { border-color: var(--ink); background: #fff; }
+  .groups button[aria-pressed="true"] { border-color: var(--ink); background: #E3EAF2; box-shadow: none; }
+  .groups button[aria-pressed="true"]::after { content: "Selected"; display: block; margin-top: 4px; font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+  .run { font-size: 1.1rem; padding: 14px 26px; }
+  .run:hover:not([disabled]) { background: #16304F; }
+  .sheet .person { font-size: 0.95rem; }
+  @media (prefers-reduced-motion: reduce) { .groups button { transition: none; } }
+  .diagram .node.optional { border: 2px solid var(--line); background: var(--paper); }
+  .diagram .node.optional b { color: var(--text); }
+  .map a.sys.planned { border: 2px dotted var(--muted); background: var(--paper); }
+  .map a.sys.planned b { color: var(--muted); }
+  .map a.sys.planned .pill { color: var(--muted); border-color: var(--muted); }
+  /* Overview: legs from each stage down into AgentOS */
+  .map .leg { position: absolute; left: 50%; bottom: -24px; width: 3px; height: 24px; margin-left: -1.5px; background: var(--ink); }
+  a.base { margin-top: 24px; }
+  @media (max-width: 860px) { .map .leg { display: none; } }

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objection flashcards, Jordon Lee</title>
+<meta name="description" content="How Jordon Lee keeps an objection-handling deck built from his own calls, so a short answer is ready before the objection lands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261208">
+</head>
+<body>
+<nav class="site wrap" aria-label="Site">
+  <a class="home" href="index.html">Jordon Lee</a>
+  <span class="links"><a href="overview.html">Overview</a><a href="index.html">Demo</a><a href="signals.html">Signals system</a><a href="targeting.html">Targeting</a><a href="calling.html" aria-current="page">Flashcards</a><a href="agentos.html">AgentOS</a></span>
+</nav>
+
+<main class="wrap">
+<article class="deep">
+  <header class="top">
+    <h1>Objection flashcards</h1>
+    <p class="lede">A deck of short answers to the objections I hear on cold calls, built from my own calls. Every objection that catches me out becomes a new card, so the next time I hear it, I'm ready.</p>
+    <ul class="facts">
+      <li><b>11</b> cards so far</li>
+      <li>Built from live calls, not a template</li>
+      <li>Reviewed at the start of each calling week</li>
+    </ul>
+  </header>
+
+  <h2>The problem</h2>
+  <p>Most cold calls are decided in the first few seconds. An objection like "Is this a sales call?" arrives before the opener is finished, and if the answer isn't ready, the call ends politely with no next step.</p>
+  <p>Call frameworks help, but they don't say what to do when a prospect is already hanging up. I wanted a counter ready before the objection lands, in words I would actually say.</p>
+
+  <h2>How it works</h2>
+  <div class="diagram" role="img" aria-label="Diagram: a live call is logged with the assistant. An objection I wasn't ready for is drafted into a card, I edit it, and it joins the deck, which I review before each calling week.">
+    <div class="lane">
+      <div class="node"><b>Live call</b><span>The outcome and anything that caught me out are logged with the assistant the same day.</span></div>
+      <div class="arrow"><em>an objection I wasn't ready for</em></div>
+      <div class="node"><b>Draft a card</b><span>The assistant drafts it in the deck's format: what the prospect said, why they say it, which part of the call framework applies, and a short response.</span></div>
+      <div class="arrow"></div>
+      <div class="node check"><b>I edit it</b><span>The response has to sound like me and fit in one breath.</span></div>
+      <div class="arrow"></div>
+      <div class="node truth"><b>The deck</b><span>11 objection cards so far, each with what the prospect said, why they say it and what I say back.</span></div>
+      <div class="arrow"><em>before each calling week</em></div>
+      <div class="node"><b>Review</b><span>I read the deck before the first dial of the week, so the answers come without thinking.</span></div>
+    </div>
+    <p class="caption">Dashed box: I approve before anything is added. Dark box: the deck that carries over from week to week.</p>
+  </div>
+
+  <h3>Three cards from the deck</h3>
+  <div class="cards">
+    <div class="card">
+      <p class="q">"How did you get my number?"</p>
+      <button type="button" aria-expanded="false">Show the answer</button>
+      <div class="a" hidden>
+        <p>"From our business database. We use it to reach finance leaders like you, as most are trying to cut manual work out of month-end close."</p>
+        <p class="why">Answer plainly, then back to why I called.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">"We just changed our system this year."</p>
+      <button type="button" aria-expanded="false">Show the answer</button>
+      <div class="a" hidden>
+        <p>"Makes sense, this is probably the last call you need. If I may ask, what made you change?"</p>
+        <p class="why">No pitch. Learn why, call back in a year.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">"Head office decides that."</p>
+      <button type="button" aria-expanded="false">Show the answer</button>
+      <div class="a" hidden>
+        <p>"Ah, in that case, has head office scoped this for Singapore yet? And does Singapore run the same system as head office?"</p>
+        <p class="why">Two quick checks decide: pursue locally or park.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Design choices</h2>
+  <dl class="choices">
+    <dt>Built from real calls.</dt>
+    <dd>Every card starts from something a prospect actually said to me. A generic objection list covers what is easy to imagine. This deck covers what actually happens.</dd>
+    <dt>The deck grows from misses.</dt>
+    <dd>A call that goes wrong is not wasted: it becomes a card. Over time the deck covers more of the calls I actually get.</dd>
+    <dt>Short enough to say mid-call.</dt>
+    <dd>Each response is one or two sentences in plain words. If I can't say it in one breath, it gets cut down.</dd>
+  </dl>
+
+  <h2>What I'd build next</h2>
+  <ul>
+    <li>Add pain-hook cards for each buyer, and a map of where each card fits in a call.</li>
+    <li>Pair the deck with the targeting lists, so each line of business gets the cards and hooks that fit its buyers.</li>
+    <li id="assets">Customer-facing assets: a short interactive page made for one account, sent after an intro call in place of a static deck. This site is an example of the format: plain HTML, built with an AI coding assistant.</li>
+  </ul>
+
+  <p class="note">The example cards are lightly edited for this page. Prospect names and call details stay private.</p>
+  <p class="back"><a href="agentos.html">Next: how AgentOS is built</a></p>
+</article>
+</main>
+
+<footer class="wrap">
+  <p>Jordon Lee, Singapore. <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
+</footer>
+<script>
+document.querySelectorAll('.card button').forEach(b => b.addEventListener('click', () => {
+  const a = b.nextElementSibling, open = a.hidden;
+  a.hidden = !open;
+  b.setAttribute('aria-expanded', String(open));
+  b.textContent = open ? 'Hide the answer' : 'Show the answer';
+}));
+</script>
+</body>
+</html>

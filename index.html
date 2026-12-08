@@ -4,32 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jordon Lee, sales development with AI</title>
-<meta name="description" content="Jordon Lee, sales development at SAP Singapore. A working demo of the AI assistant he built to research accounts and plan calls.">
+<meta name="description" content="Jordon Lee, sales development at SAP Singapore. A working demo of the AI assistant Jordon Lee built to research accounts and plan calls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=20261208">
 </head>
 <body>
 <nav class="site wrap" aria-label="Site">
   <a class="home" href="index.html">Jordon Lee</a>
-  <span class="links"><a href="index.html" aria-current="page">Demo</a><a href="signals.html">Signals system</a><a href="agentos.html">AgentOS</a></span>
+  <span class="links"><a href="overview.html">Overview</a><a href="index.html" aria-current="page">Demo</a><a href="signals.html">Signals system</a><a href="targeting.html">Targeting</a><a href="calling.html">Flashcards</a><a href="agentos.html">AgentOS</a></span>
 </nav>
 
 <header class="top wrap">
   <h1>Jordon Lee</h1>
-  <p class="lede">I do sales development at SAP Singapore, and I build my own AI tools to research accounts and plan calls. Try the assistant below on a made-up account list.</p>
-  <p class="links"><a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
+  <p class="lede">I do sales development at SAP Singapore, and I build AI systems for each stage of my calling. Below is a working copy of my call-prep assistant, running on made-up accounts. <b>Start here: pick a group, then press "Build the call sheet".</b></p>
+  <p class="links"><a href="overview.html">See how all the systems fit together</a> <span aria-hidden="true">|</span> <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
 </header>
 
 <main class="wrap">
 
 <section class="desk" aria-labelledby="desk-h">
   <h2 id="desk-h">Plan a call block</h2>
-  <p class="sub">Pick a group of similar accounts. The assistant researches all of them in one pass, ranks them by buying signal and drafts a hook for each contact. Then log a call outcome and see where the callback lands.</p>
+  <p class="sub">The research is done ahead of time: buying signals are collected and checked by the <a href="signals.html">signals system</a>. On call day, the assistant pulls it together into one call sheet, with the person to call, their number, the signal and a hook. Then log a call outcome and see where the callback lands.</p>
 
+  <p class="pick">1. Pick a group of accounts</p>
   <div class="groups" role="group" aria-label="Account groups"></div>
-  <button class="run" type="button">Research this group</button>
+  <p class="pick">2. Load everything for that group</p>
+  <button class="run" type="button">Build the call sheet</button>
 
   <p class="status" role="status" aria-live="polite"></p>
   <ol class="steps" aria-label="Research steps"></ol>
@@ -37,7 +39,7 @@
   <div class="clock" aria-live="polite"></div>
 
   <table class="sheet">
-    <thead><tr><th>Priority</th><th>Account and contact</th><th>Signal</th><th>Hook</th><th>Log the call</th></tr></thead>
+    <thead><tr><th>Order</th><th>Account and contact</th><th>Signal</th><th>Hook</th><th>Log the call</th></tr></thead>
     <tbody></tbody>
   </table>
 
@@ -46,38 +48,10 @@
     <ul></ul>
   </div>
 
-  <p class="note">Every company, person and signal on this page is made up. The real assistant runs on Claude Code with my work data, which stays private.</p>
+  <p class="note">Every company, person, number and signal on this page is made up, and phone numbers are partly hidden. The real assistant runs on Claude Code with my work data, which stays private.</p>
 </section>
 
-<section class="how" aria-labelledby="how-h">
-  <h2 id="how-h">How it works</h2>
-  <p class="intro">Two systems sit behind the demo. One finds who to call and why. The other remembers everything so nothing falls through between call days.</p>
-  <div class="flows">
-    <div>
-      <h3>Finding who to call</h3>
-      <ol class="flow">
-        <li><b>Collect signals.</b> Funding news, hiring, expansions, IPO filings and social posts come in from several sources.</li>
-        <li><b>Put them in one format.</b> Each signal is matched to an account and cleaned into the same shape, whatever the source.</li>
-        <li><b>Keep or drop.</b> An LLM scores each signal against a cutoff, and I check the ones it is unsure about.</li>
-        <li><b>Group for the SDR.</b> Accounts are grouped by where they stand, such as new to SAP or with an open deal at a given stage, with a suggested way in. The SDR decides what to go after.</li>
-        <li><b>Measure.</b> I track which signals turn into meetings and opportunities.</li>
-      </ol>
-      <p class="more"><a href="signals.html">How the signals system is built</a></p>
-    </div>
-    <div>
-      <h3>Remembering what happened</h3>
-      <ol class="flow">
-        <li><b>Capture.</b> Every working session is saved automatically.</li>
-        <li><b>Pull out the facts.</b> Decisions, call outcomes and account notes are separated from the chatter.</li>
-        <li><b>File them.</b> Facts go into one knowledge base, one place per account or project.</li>
-        <li><b>Surface follow-ups.</b> Each morning I see what is due, overdue or promised to a prospect.</li>
-      </ol>
-      <p class="more"><a href="agentos.html">How AgentOS is built</a></p>
-    </div>
-  </div>
-</section>
-
-
+<p class="onward">The demo is one stage of a larger workflow. <a href="overview.html">See how all the systems fit together</a>.</p>
 </main>
 
 <footer class="wrap">
@@ -132,7 +106,10 @@
     ]}
   ];
 
-  const STEPS = ["Checking the CRM for owners and past activity", "Reading company news and filings", "Checking hiring and social posts", "Scoring and ranking the group", "Drafting a hook for each contact"];
+  const STEPS = ["Loading accounts from the target list", "Pulling buying signals for each account", "Pulling contact details for the decision makers", "Checking the CRM for account data and past activity", "Drafting a hook for each contact from their signal"];
+  const NAMES = { fin: ["Daniel Tan", "Priya Nair", "Marcus Lim", "Siti Rahman", "Kenneth Ong", "Grace Wong"],
+                  it: ["Ahmad Faiz", "Jason Koh", "Mei Ling Chua", "Ravi Kumar", "Wei Jie Ng", "Farah Aziz"],
+                  hc: ["Rachel Teo", "Benjamin Goh", "Nurul Huda", "Vincent Chan", "Aileen Seah", "Harish Menon"] };
 
   const $ = s => document.querySelector(s);
   const groupsEl = $(".groups"), runBtn = $(".run"), statusEl = $(".status"), stepsEl = $(".steps");
@@ -149,7 +126,7 @@
     b.addEventListener("click", () => {
       chosen = g;
       groupsEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-      runBtn.textContent = "Research this group";
+      runBtn.textContent = "Build the call sheet";
     });
     groupsEl.appendChild(b);
   });
@@ -172,7 +149,7 @@
     const strong = a.s >= 60;
     tr.innerHTML = `
       <td class="rk"><span class="rank">${rank}</span></td>
-      <td><div class="co">${a.co}</div><div class="who">${a.who}</div></td>
+      <td><div class="co">${a.co}</div><div class="person">${a.name}, ${a.who}</div><div class="who">${a.phone}</div></td>
       <td>${strong ? `<span class="tag">${a.sig}</span>` : `<span class="who">${a.sig}</span>`}</td>
       <td class="opener"><details${rank === 1 ? " open" : ""}><summary>Show hook</summary><p>${a.op}</p></details></td>
       <td><div class="actions">
@@ -198,14 +175,14 @@
     sheet.classList.remove("show"); clock.classList.remove("show");
     stepsEl.innerHTML = STEPS.map(s => `<li>${s}</li>`).join("");
     const items = [...stepsEl.children];
-    statusEl.textContent = `Researching ${chosen.accounts.length} accounts: ${chosen.label.toLowerCase()}.`;
+    statusEl.textContent = `Preparing ${chosen.accounts.length} accounts: ${chosen.label.toLowerCase()}.`;
     for (const li of items) { li.classList.add("on"); await wait(650); li.classList.add("ok"); }
 
-    const ranked = [...chosen.accounts].sort((x, y) => y.s - x.s);
+    const ranked = chosen.accounts.map((a, i) => ({ ...a, name: NAMES[chosen.id][i], phone: "+65 " + (i % 2 ? "9" : "8") + "xxx x" + String(301 + i * 117).slice(-3) })).sort((x, y) => y.s - x.s);
     sheet.classList.add("show");
     for (let i = 0; i < ranked.length; i++) { tbody.appendChild(row(ranked[i], i + 1)); await wait(180); }
 
-    statusEl.textContent = `Done. ${ranked.length} accounts ranked, strongest signal first.`;
+    statusEl.textContent = `Done. ${ranked.length} accounts ready to call, each with a contact, a signal and a hook. Strongest signal first.`;
     clock.innerHTML = `Prep for this group: <strong>about 15 minutes</strong> to review and adjust. <s>About 3 hours</s> when I checked each system by hand, one account at a time.`;
     clock.classList.add("show");
     runBtn.disabled = false; runBtn.textContent = "Run again";
