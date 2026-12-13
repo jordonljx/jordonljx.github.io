@@ -3,70 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How the systems fit together, Jordon Lee</title>
-<meta name="description" content="Jordon Lee, sales development at SAP Singapore. How the AI systems he built fit together, from finding who to call to the follow-up, with a live demo.">
+<title>Where each system fits in the sales flow | Jordon Lee</title>
+<meta name="description" content="How the AI systems Jordon Lee built fit together, from finding who to call to the follow-up, with an interactive demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261208">
+<link rel="stylesheet" href="site.css?v=20261212b">
 </head>
 <body>
 <nav class="site wrap" aria-label="Site">
   <a class="home" href="index.html">Jordon Lee</a>
-  <span class="links"><a href="overview.html" aria-current="page">Overview</a><a href="index.html">Demo</a><a href="signals.html">Signals system</a><a href="targeting.html">Targeting</a><a href="calling.html">Flashcards</a><a href="agentos.html">AgentOS</a></span>
+  <span class="links"><a href="overview.html" aria-current="page">Overview</a><a href="index.html">Demo</a><a href="targeting.html">Segmentation</a><a href="signals.html">Signals</a><a href="outreach.html">Outreach</a><a href="agentos.html">AgentOS</a></span>
 </nav>
 
 <header class="top wrap">
   <h1>Where each system fits in the sales flow</h1>
-  <p class="links"><a href="index.html">Try the live demo</a> <span aria-hidden="true">|</span> <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
+  <p class="links"><a href="index.html">Try the interactive demo</a> <span aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
 </header>
 
 <main class="wrap">
 
 <section class="system" aria-label="The sales flow">
-  <p class="intro">The four stages are the usual sales development flow, from picking who to call to following up. Each box is a system I built for that stage, and they all sit on one shared base: AgentOS, the knowledge base and memory I built on Claude Code. Select any box to see how it is built.</p>
+  <p class="intro">The four stages follow the usual sales development flow, from picking who to call to following up. Each box is a system I built for that stage, and they all run on AgentOS, my knowledge base and memory on Claude Code. Green tags show where the interactive demo uses each stage. Select a box to read more.</p>
 
   <ol class="map">
     <li class="stage">
       <h3>Target</h3>
-      <a class="sys" href="targeting.html"><b>Targeting by line of business</b><span>Contact lists by the job titles that buy each product.</span><i class="pill">In progress</i></a>
+      <small class="indemo">in the demo: pick a group of accounts</small>
+      <a class="sys" href="targeting.html"><b>Segmentation</b><span>Contact lists by industry, company size, solution area and buyer role.</span></a>
       <a class="sys" href="signals.html"><b>Buying signals</b><span>News, social posts and IPO filings, turned into a reason to call.</span></a>
       <span class="leg" aria-hidden="true"></span>
     </li>
     <li class="stage">
       <h3>Research and prepare</h3>
+      <small class="indemo">in the demo: build the call sheet</small>
       <a class="sys" href="index.html"><b>Call-prep assistant</b><span>Builds the call sheet for a group of accounts: who to call, their number, the signal and a hook.</span><i class="pill live">Live demo</i></a>
       <span class="leg" aria-hidden="true"></span>
     </li>
     <li class="stage">
-      <h3>Reach out</h3>
-      <a class="sys" href="calling.html"><b>Objection flashcards</b><span>A deck built from my own calls, with a short answer ready for each objection.</span></a>
+      <h3>Outreach</h3>
+      <small class="indemo">in the demo: log the call outcome</small>
+      <a class="sys" href="outreach.html"><b>Outreach: phone, WhatsApp, email</b><span>Finding phone numbers, logging calls and preparing WhatsApp and email lists with AI.</span></a>
       <span class="leg" aria-hidden="true"></span>
     </li>
     <li class="stage">
       <h3>Follow up and nurture</h3>
-      <a class="sys" href="agentos.html"><b>Callbacks on the agenda</b><span>Every promised callback is dated and shows up on the morning it is due.</span></a>
-      <a class="sys planned" href="calling.html#assets"><b>Sales assets</b><span>A short interactive page made for one account, sent after an intro call. This site shows the format.</span><i class="pill">Next</i></a>
+      <small class="indemo">in the demo: callbacks</small>
+      <a class="sys" href="agentos.html"><b>Follow-up on the agenda</b><span>Every promised callback, follow-up email, event invite and asset to share is dated and shows up on the morning it is due.</span></a>
+      <div class="sys planned"><b>Sales assets</b><span>A short interactive page made for one account, sent after an intro call. This site shows the format.</span></div>
       <span class="leg" aria-hidden="true"></span>
     </li>
   </ol>
 
   <a class="base" href="agentos.html"><b>AgentOS: every system above runs on it</b><span>One knowledge base under every stage. Sessions are saved automatically, the facts worth keeping are filed by account and project, and each morning starts with what is due.</span></a>
 
-  <p class="loop">The loop closes after each call: outcomes are logged, an objection I wasn't ready for becomes a new flashcard, and I track which meetings each signal influenced.</p>
+  <p class="loop">The loop closes after each call: outcomes are logged, and signals are matched to the meetings they led to.</p>
 </section>
 
 <section class="cta" aria-labelledby="cta-h">
-  <h2 id="cta-h">See one stage working</h2>
-  <p>Plan a call block on made-up accounts: build the call sheet for a group, read the hooks and log a call outcome. It runs in your browser and takes about a minute.</p>
-  <a class="go" href="index.html">Try the live demo</a>
+  <h2 id="cta-h">See the stages working</h2>
+  <p>Try a call block on made-up accounts: build the call sheet for a group, read the hooks and log a call outcome. It runs in your browser and takes about a minute.</p>
+  <a class="go" href="index.html">Try the interactive demo</a>
 </section>
 
 </main>
 
 <footer class="wrap">
-  <p>Jordon Lee, Singapore. Since 2021 I have built the target lists SAP's sales development team calls from, and I am now on the phones myself.</p>
-  <p><a href="https://www.linkedin.com/in/jordonleejx">Connect on LinkedIn</a></p>
+  <p>Jordon Lee, Singapore. <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
 </footer>
 </body>
 </html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach | Jordon Lee</title>
+<meta name="description" content="How the call list, number enrichment, call logging and WhatsApp and email messaging are prepared with AI, and which parts are still planned.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261212b">
+</head>
+<body>
+<nav class="site wrap" aria-label="Site">
+  <a class="home" href="index.html">Jordon Lee</a>
+  <span class="links"><a href="overview.html">Overview</a><a href="index.html">Demo</a><a href="targeting.html">Segmentation</a><a href="signals.html">Signals</a><a href="outreach.html" aria-current="page">Outreach</a><a href="agentos.html">AgentOS</a></span>
+</nav>
+
+<main class="wrap">
+<article class="deep">
+  <header class="top">
+    <h1>Outreach</h1>
+    <p class="lede">The <a href="targeting.html">segmentation</a> and <a href="signals.html">signals</a> systems produce the call list. This stage uses AI to get each contact a number, log every call, and prepare the WhatsApp and email lists, so my time goes on the conversations. Each step is tagged Running, Planned, or Partly running (calls and WhatsApp are live, email and message replies are planned).</p>
+  </header>
+
+  <h2>How it works</h2>
+  <div class="diagram" role="img" aria-label="Diagram: two parallel lanes. In the call lane, a call list gets numbers filled in, then I call and log each call. In the messaging lane, a WhatsApp and email list is prepared, messages are sent, and replies are sorted. Both lanes feed AgentOS.">
+    <div class="twin">
+      <div>
+        <p class="laneh">Call</p>
+        <div class="lane">
+          <div class="node"><b>Call list</b><span>From segmentation and signals. Opened in a chat session, a page like the <a href="index.html">demo</a>, or an Excel sheet.</span></div>
+          <div class="arrow"><em>missing numbers filled in</em></div>
+          <div class="node"><b>Call and log</b><span>Each call becomes a structured outcome: a callback date, a follow-up action, or no follow-up.</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="laneh">Message</p>
+        <div class="lane">
+          <div class="node"><i class="soon">Email planned</i><b>WhatsApp and email list</b><span>The same contacts, checked against opt-outs before each batch.</span></div>
+          <div class="arrow"><em>messages sent</em></div>
+          <div class="node"><i class="soon">Planned</i><b>Replies sorted</b><span>WhatsApp and email replies are sorted by rule and logged.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow merge"><em>both lanes feed one record</em></div>
+    <div class="node truth"><b>AgentOS</b><span>The record that carries over. It surfaces my daily agenda: who to call today, who to follow up with, what to send and what to share.</span></div>
+    <p class="caption">Some contacts are only called, some only messaged, and some get both.</p>
+  </div>
+
+  <h3>Pulling numbers to call <i class="pill live">Running</i></h3>
+  <dl class="step"><dt>AI</dt><dd>Two steps, each triggered by a short phrase. One gathers the contacts with no phone number into a single file for the enrichment vendor. The other merges the matches back into the master call list.</dd><dt>Me</dt><dd>Run each step when the list is ready.</dd></dl>
+  <h3>Logging each call <i class="pill live">Running</i></h3>
+  <dl class="step"><dt>AI</dt><dd>Turns my notes into a structured outcome and a next step: a callback date, a follow-up action, or none. Callbacks and follow-ups surface on the agenda.</dd><dt>Me</dt><dd>I approve each new type of outcome the rules do not cover yet. Known types are saved without review.</dd></dl>
+  <h3>Preparing the WhatsApp and email lists <i class="pill ">Partly running</i></h3>
+  <dl class="step"><dt>AI</dt><dd>Removes duplicates, applies the opt-out and left-company rules and builds the batch file in the channel format.</dd><dt>Me</dt><dd>Who is in the batch, and when it goes out.</dd></dl>
+  <h3>Sending the messages <i class="pill ">Partly running</i></h3>
+  <dl class="step"><dt>AI</dt><dd>Drafts each message from the signal and hook for that contact, and loads the batch or sequence.</dd><dt>Me</dt><dd>Which message or sequence a contact gets, and the start date.</dd></dl>
+  <h3>Sorting replies back into AgentOS <i class="pill ">Partly running</i></h3>
+  <dl class="step"><dt>AI</dt><dd>Sorts call outcomes and WhatsApp and email replies, and writes them to AgentOS. Where a rule covers the case, it is handled automatically.</dd><dt>Me</dt><dd>The unclear cases, and any new rule.</dd></dl>
+
+  <h2>What I'd build next</h2>
+  <ul>
+    <li>Close the loop: WhatsApp and email replies update the call list automatically, so the next call starts from the latest outcome.</li>
+    <li>Run the long tail of lower-priority accounts through the automated channels, and keep the phone for the accounts that justify a call.</li>
+  </ul>
+
+  <p class="note">Company, contact and vendor details stay private.</p>
+  <p class="back"><a href="agentos.html">Next: AgentOS</a></p>
+</article>
+</main>
+
+<footer class="wrap">
+  <p>Jordon Lee, Singapore. <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
+</footer>
+</body>
+</html>

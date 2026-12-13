@@ -3,28 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How AgentOS is built, Jordon Lee</title>
+<title>AgentOS | Jordon Lee</title>
 <meta name="description" content="AgentOS: Jordon Lee's personal AI system on Claude Code that captures work, files the facts worth keeping and surfaces follow-ups each morning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261208">
+<link rel="stylesheet" href="site.css?v=20261212b">
 </head>
 <body>
 <nav class="site wrap" aria-label="Site">
   <a class="home" href="index.html">Jordon Lee</a>
-  <span class="links"><a href="overview.html">Overview</a><a href="index.html">Demo</a><a href="signals.html">Signals system</a><a href="targeting.html">Targeting</a><a href="calling.html">Flashcards</a><a href="agentos.html" aria-current="page">AgentOS</a></span>
+  <span class="links"><a href="overview.html">Overview</a><a href="index.html">Demo</a><a href="targeting.html">Segmentation</a><a href="signals.html">Signals</a><a href="outreach.html">Outreach</a><a href="agentos.html" aria-current="page">AgentOS</a></span>
 </nav>
 
 <main class="wrap">
 <article class="deep">
   <header class="top">
-    <h1>How AgentOS is built</h1>
+    <h1>AgentOS</h1>
     <p class="lede">AgentOS is the AI system I built for myself on Claude Code. It saves my work sessions, files the facts worth keeping into one knowledge base, and tells me each morning what is due. The other systems on this site are built and run from it.</p>
     <ul class="facts">
-      <li>Built on Claude Code</li>
-      <li>Markdown knowledge base in Obsidian, versioned with git</li>
-      <li>PowerShell scripts and Claude Code hooks</li>
+      <li>Built on Claude Code, with a knowledge base in plain markdown files</li>
     </ul>
   </header>
 
@@ -60,25 +58,24 @@
         </div>
       </div>
       <div class="arrow"><em>every day at 5pm</em></div>
-      <div class="node"><b>Backup</b><span>Commits and pushes the knowledge base. Refuses to run if a sensitive file would be included.</span></div>
+      <div class="node"><b>Backup</b><span>Backs up the knowledge base. Refuses to run if a sensitive file would be included.</span></div>
     </div>
-    <p class="caption">Dark box: the one place facts are stored. Dashed boxes: nothing happens until I approve.</p>
+    <p class="caption">Dark box: the one place facts are stored. Dashed boxes: I approve before anything changes.</p>
   </div>
 
-  <h3>How the assistant starts each session</h3>
+
+  <h3>Starting each session</h3>
   <p>A script compiles a short briefing file from a few source notes: who I am, how I work, and my design rules. Claude Code reads it at the start of every session. I edit the sources, never the briefing, so the two can't drift apart.</p>
 
-  <h3>How a callback doesn't get lost</h3>
+  <h3>Keeping callbacks from slipping</h3>
   <p>When a prospect asks for a call in three months, the backlog writer adds a to-do with that date. The agenda shows it on the morning it is due. If I snooze it, the snooze is counted on the item, and an item snoozed too many times escalates and asks me for a real decision instead of sliding forever.</p>
 
   <h2>Design choices</h2>
   <dl class="choices">
-    <dt>Progressive disclosure.</dt>
-    <dd>The assistant starts each session with a short briefing and an index, and loads the detail on an account or project only when it comes up. It works from what is relevant instead of everything at once, which keeps answers focused and leaves room to think.</dd>
-    <dt>A system that maintains itself.</dt>
-    <dd>Upkeep is built in rather than left to memory. Sessions are captured automatically, the backup runs daily, a health check flags broken links, and to-dos that keep getting snoozed escalate until I decide. The system stays usable as it grows.</dd>
     <dt>Automate the routine, approve the irreversible.</dt>
     <dd>Capturing, backing up and checking run on their own. Anything that is hard to undo, like moving or deleting notes, waits for my approval and can be rolled back. Publishing a sensitive file is the one failure nothing can undo, so the backup checks for that first and stops.</dd>
+    <dt>Load detail only when it is relevant.</dt>
+    <dd>The assistant starts each session with a short briefing and an index, and loads the detail on an account or project only when it comes up. It works from what is relevant instead of everything at once, which keeps answers focused and leaves room to think.</dd>
   </dl>
 
   <h2>What I'd build next</h2>
@@ -89,7 +86,7 @@
   </ul>
 
   <p class="note">The knowledge base itself is private. This page describes how the system is built, not what is in it.</p>
-  <p class="back"><a href="overview.html">Back to how the systems fit together</a></p>
+  <p class="back"><a href="overview.html">Back to the overview</a></p>
 </article>
 </main>
 

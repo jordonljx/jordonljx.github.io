@@ -3,32 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jordon Lee, sales development with AI</title>
-<meta name="description" content="Jordon Lee, sales development at SAP Singapore. A working demo of the AI assistant Jordon Lee built to research accounts and plan calls.">
+<title>Interactive demo | Jordon Lee</title>
+<meta name="description" content="A working demo of the AI assistant Jordon Lee built to research accounts, plan calls and log outcomes, running on made-up accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261208">
+<link rel="stylesheet" href="site.css?v=20261212b">
 </head>
 <body>
 <nav class="site wrap" aria-label="Site">
   <a class="home" href="index.html">Jordon Lee</a>
-  <span class="links"><a href="overview.html">Overview</a><a href="index.html" aria-current="page">Demo</a><a href="signals.html">Signals system</a><a href="targeting.html">Targeting</a><a href="calling.html">Flashcards</a><a href="agentos.html">AgentOS</a></span>
+  <span class="links"><a href="overview.html">Overview</a><a href="index.html" aria-current="page">Demo</a><a href="targeting.html">Segmentation</a><a href="signals.html">Signals</a><a href="outreach.html">Outreach</a><a href="agentos.html">AgentOS</a></span>
 </nav>
 
 <header class="top wrap">
-  <h1>Jordon Lee</h1>
-  <p class="lede">I do sales development at SAP Singapore, and I build AI systems for each stage of my calling. Below is a working copy of my call-prep assistant, running on made-up accounts. <b>Start here: pick a group, then press "Build the call sheet".</b></p>
-  <p class="links"><a href="overview.html">See how all the systems fit together</a> <span aria-hidden="true">|</span> <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
+  <p class="hero">I'm Jordon Lee, a Data Insights Associate at SAP in Singapore. Since 2021 I have built the target lists SAP's sales development team calls from, and I am now on the phones myself. I'm applying for BDR and SDR roles, and this site shows the AI systems I built to support that work.</p>
+  <h1>Interactive demo</h1>
+  <p class="lede">Pick a group of accounts, then press <b>Build the call sheet</b>. It is the call-prep assistant I built, running on made-up accounts.</p>
 </header>
 
 <main class="wrap">
 
 <section class="desk" aria-labelledby="desk-h">
-  <h2 id="desk-h">Plan a call block</h2>
-  <p class="sub">The research is done ahead of time: buying signals are collected and checked by the <a href="signals.html">signals system</a>. On call day, the assistant pulls it together into one call sheet, with the person to call, their number, the signal and a hook. Then log a call outcome and see where the callback lands.</p>
+  <h2 id="desk-h">From call list to logged call</h2>
+  <p class="sub">The account groups come from <a href="targeting.html">segmentation</a>, and the signals from the <a href="signals.html">signals</a> pipeline. On call day the assistant puts them into one call sheet: who to call, their number, the signal and a hook. Then log an outcome and see where the callback lands.</p>
 
   <p class="pick">1. Pick a group of accounts</p>
+  <p class="from">Each group is a segment: the accounts in it, with the job titles that buy for it. <a href="targeting.html">How segmentation works</a></p>
   <div class="groups" role="group" aria-label="Account groups"></div>
   <p class="pick">2. Load everything for that group</p>
   <button class="run" type="button">Build the call sheet</button>
@@ -48,15 +49,14 @@
     <ul></ul>
   </div>
 
-  <p class="note">Every company, person, number and signal on this page is made up, and phone numbers are partly hidden. The real assistant runs on Claude Code with my work data, which stays private.</p>
+  <p class="note">Every company, person, number and signal on this page is made up, and phone numbers are partly hidden. The real assistant runs on Claude Code, and what it holds stays private.</p>
 </section>
 
-<p class="onward">The demo is one stage of a larger workflow. <a href="overview.html">See how all the systems fit together</a>.</p>
+<p class="onward">Want to see where this fits? <a href="overview.html">See the overview of the full sales flow</a>.</p>
 </main>
 
 <footer class="wrap">
-  <p>Jordon Lee, Singapore. Since 2021 I have built the target lists SAP's sales development team calls from, and I am now on the phones myself.</p>
-  <p><a href="https://www.linkedin.com/in/jordonleejx">Connect on LinkedIn</a></p>
+  <p>Jordon Lee, Singapore. <a href="https://www.linkedin.com/in/jordonleejx">LinkedIn</a></p>
 </footer>
 
 <script>
@@ -65,7 +65,7 @@
     { id: "fin", label: "Finance leads, logistics", detail: "Singapore, SGD 20 to 50M revenue", accounts: [
       { co: "Harbourline Freight", who: "Finance Director", sig: "Opened a Johor warehouse last month", s: 92,
         op: "I saw Harbourline opened the Johor warehouse last month. When a second site comes online, finance teams usually feel it first in stock and intercompany billing. How is month-end holding up?" },
-      { co: "Tanjong Cold Chain", who: "CFO", sig: "Hiring 3 finance roles", s: 85,
+      { co: "Tanjong Cold Chain", who: "CFO", sig: "Hiring three finance roles", s: 85,
         op: "You're hiring three finance roles at once, which usually means the team is stretched. Is that growth, or is some of it work the systems should be doing?" },
       { co: "Pasir Movers Group", who: "Head of Finance", sig: "Raised Series B", s: 81,
         op: "Congratulations on the Series B. Investors usually ask for faster reporting next. Is that on your list for this year?" },
@@ -93,7 +93,7 @@
     { id: "hc", label: "CFOs, healthcare", detail: "Singapore, under SGD 20M revenue", accounts: [
       { co: "Novena Diagnostics", who: "CFO", sig: "Listed on the Catalist board", s: 93,
         op: "Congratulations on the listing. Quarterly reporting to the market is a step up. How is the finance team handling the new pace?" },
-      { co: "Bishan Dental Group", who: "Finance Lead", sig: "Bought 4 clinics this year", s: 88,
+      { co: "Bishan Dental Group", who: "Finance Lead", sig: "Bought four clinics this year", s: 88,
         op: "Four clinics in a year is fast growth. Are they all reporting into one set of books yet, or still separate?" },
       { co: "Orchid Home Care", who: "CFO", sig: "Government grant awarded", s: 72,
         op: "I saw the grant award. Grants usually come with reporting conditions. Is tracking that adding work for your team?" },
@@ -106,7 +106,7 @@
     ]}
   ];
 
-  const STEPS = ["Loading accounts from the target list", "Pulling buying signals for each account", "Pulling contact details for the decision makers", "Checking the CRM for account data and past activity", "Drafting a hook for each contact from their signal"];
+  const STEPS = ["Loading accounts from the account group", "Pulling buying signals for each account", "Pulling contact details for the decision-makers", "Checking the CRM for account data and past activity", "Drafting a hook for each contact from their signal"];
   const NAMES = { fin: ["Daniel Tan", "Priya Nair", "Marcus Lim", "Siti Rahman", "Kenneth Ong", "Grace Wong"],
                   it: ["Ahmad Faiz", "Jason Koh", "Mei Ling Chua", "Ravi Kumar", "Wei Jie Ng", "Farah Aziz"],
                   hc: ["Rachel Teo", "Benjamin Goh", "Nurul Huda", "Vincent Chan", "Aileen Seah", "Harish Menon"] };
@@ -183,7 +183,7 @@
     for (let i = 0; i < ranked.length; i++) { tbody.appendChild(row(ranked[i], i + 1)); await wait(180); }
 
     statusEl.textContent = `Done. ${ranked.length} accounts ready to call, each with a contact, a signal and a hook. Strongest signal first.`;
-    clock.innerHTML = `Prep for this group: <strong>about 15 minutes</strong> to review and adjust. <s>About 3 hours</s> when I checked each system by hand, one account at a time.`;
+    clock.innerHTML = `Prep for this group: <strong>about 15 minutes</strong> to review and adjust. <s>About 3 hours</s> checking each system by hand, one account at a time. Both are rough estimates.`;
     clock.classList.add("show");
     runBtn.disabled = false; runBtn.textContent = "Run again";
     groupsEl.querySelectorAll("button").forEach(b => b.disabled = false);

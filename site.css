@@ -127,7 +127,7 @@
   .ledger p { margin: 0; max-width: 62ch; }
   .ledger .ctx { color: var(--muted); font-size: 0.95rem; }
 
-  footer { padding-top: 28px; padding-bottom: 48px; color: var(--muted); border-top: 1px solid var(--line); }
+  footer { margin-top: 0; color: var(--muted); border-top: 1px solid var(--line); }
   footer p { margin: 0 0 6px; max-width: 70ch; }
 
   @media (max-width: 760px) {
@@ -234,14 +234,6 @@
   /* Demo page: pointer back to the map */
   p.onward { margin: -28px 0 56px; color: var(--muted); }
 
-  /* Flashcards page */
-  .cards { display: grid; gap: 12px; margin: 14px 0 0; }
-  .card { background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: var(--radius); padding: 14px 16px; }
-  .card .q { margin: 0; font-weight: 700; color: var(--ink); font-size: 1.1rem; }
-  .card button { margin-top: 10px; font: inherit; font-size: 0.92rem; cursor: pointer; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 5px 10px; }
-  .card .a { margin: 10px 0 0; }
-  .card .a[hidden] { display: none; }
-  .card .why { color: var(--muted); font-size: 0.95rem; }
 
   @media (max-width: 860px) {
     ol.map { grid-template-columns: 1fr 1fr; }
@@ -272,3 +264,42 @@
   .map .leg { position: absolute; left: 50%; bottom: -24px; width: 3px; height: 24px; margin-left: -1.5px; background: var(--ink); }
   a.base { margin-top: 24px; }
   @media (max-width: 860px) { .map .leg { display: none; } }
+
+  /* SDR + AI label and target-list note (2026-12-12) */
+  header.top p.kicker { margin: 0 0 6px; color: var(--muted); font-weight: 700; font-size: 0.85rem; letter-spacing: .06em; text-transform: uppercase; }
+  .desk p.from { margin: -8px 0 14px; color: var(--muted); font-size: 0.95rem; max-width: 70ch; }
+  .map a.sys[aria-current] { box-shadow: inset 0 0 0 2px var(--ink); }
+
+  /* Reach out funnel (2026-12-12) */
+  .funnel { display: grid; gap: 8px; margin: 10px 0 6px; }
+  .funnel .bar { display: grid; grid-template-columns: 11rem 1fr 3rem; gap: 10px; align-items: center; }
+  .funnel .lab { color: var(--muted); font-size: 0.95rem; }
+  .funnel .track { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; height: 20px; overflow: hidden; }
+  .funnel .track i { display: block; height: 100%; background: var(--ink); }
+  .funnel b { color: var(--ink); text-align: right; }
+  @media (max-width: 560px) { .funnel .bar { grid-template-columns: 1fr 3rem; } .funnel .lab { grid-column: 1 / -1; } }
+  .map .indemo { display: inline-block; align-self: flex-start; font-size: 0.82rem; font-weight: 700; color: var(--done); border: 1px solid var(--done); border-radius: 999px; padding: 0 8px; }
+  .deep h3 .pill { margin: 0 0 0 8px; vertical-align: middle; }
+  .pill.plan { color: var(--muted); border-color: var(--muted); }
+
+  /* Outreach step layout (2026-12-12) */
+  .deep dl.step { display: grid; grid-template-columns: 3rem 1fr; gap: 6px 12px; margin: 6px 0 22px; max-width: 68ch; }
+  .deep dl.step dt { color: var(--muted); font-size: 0.85rem; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; padding-top: 3px; }
+  .deep dl.step dd { margin: 0; }
+
+  /* Outreach parallel lanes (2026-12-12) */
+  .diagram .twin { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .diagram .laneh { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; letter-spacing: .06em; text-transform: uppercase; }
+  .diagram .arrow.merge { margin-top: 4px; }
+  @media (max-width: 640px) { .diagram .twin { grid-template-columns: 1fr; } }
+
+  /* non-link map boxes (2026-12-12) */
+  .map div.sys { position: relative; display: block; color: var(--text); background: var(--sheet); border: 2px solid var(--ink); border-radius: var(--radius); padding: 12px 14px; }
+  .map div.sys b { display: block; color: var(--ink); }
+  .map div.sys span { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+  .map div.sys.planned { border: 2px dotted var(--muted); background: var(--paper); }
+  .map div.sys.planned b { color: var(--muted); }
+
+  footer.wrap { padding-top: 32px; padding-bottom: 48px; }
+
+  header.top p.hero { margin: 0 0 22px; max-width: 62ch; font-size: 1.1rem; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
